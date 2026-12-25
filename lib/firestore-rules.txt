@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if the user is accessing their own data
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    // Helper function to check if the user is an admin
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Users collection rules
+    match /users/{userId} {
+      // Users can read and update their own profile
+      // Admins can read all user profiles
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Accounts collection rules
+    match /accounts/{accountId} {
+      // Users can read their own accounts
+      // Admins can read and write all accounts
+      allow read: if isAuthenticated() && 
+                   (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated() && 
+                     (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if isAuthenticated() && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+    
+    // Transactions collection rules
+    match /transactions/{transactionId} {
+      // Users can read their own transactions
+      // Admins can read and write all transactions
+      allow read: if isAuthenticated() && 
+                   (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated() && 
+                     (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Crypto wallets collection rules
+    match /cryptoWallets/{userId} {
+      // Users can read and update their own wallet
+      // Admins can read and write all wallets
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow create: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow update: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      allow delete: if isAdmin();
+    }
+    
+    // Crypto transactions collection rules
+    match /cryptoTransactions/{transactionId} {
+      // Users can read their own crypto transactions
+      // Admins can read and write all crypto transactions
+      allow read: if isAuthenticated() && 
+                   (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated() && 
+                     (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    // Notifications collection rules
+    match /notifications/{notificationId} {
+      // Users can read their own notifications
+      // Admins can read and write all notifications
+      allow read: if isAuthenticated() && 
+                   (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAuthenticated() && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+    }
+    
+    // Support tickets collection rules
+    match /supportTickets/{ticketId} {
+      // Users can read and create their own support tickets
+      // Admins can read and write all support tickets
+      allow read: if isAuthenticated() && 
+                   (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && 
+                     (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+    
+    // System settings collection rules
+    match /system/{document=**} {
+      // Only admins can read and write system settings
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

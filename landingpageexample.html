@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14151c">
+<title>Hamuya Bank — Payments without the hassle</title>
+<style>
+:root{
+  --yellow:#ffd12e;--blue:#2463f6;--ink:#15161d;--muted:#66666d;--paper:#fff;
+  --line:rgba(21,22,29,.14);--radius:22px;--max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.025em}
+body.menu-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.site-header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.navbar{height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:30px;font-weight:650;letter-spacing:-.075em;line-height:1}
+.brand span{color:var(--yellow)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:13px;letter-spacing:.01em}
+.nav-links a{opacity:.9;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:1px solid transparent;border-radius:12px;font-size:15px;font-weight:550;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-yellow{background:var(--yellow);color:#111}
+.btn-outline{border-color:rgba(255,255,255,.65);background:rgba(20,20,25,.14);color:#fff}
+.btn-blue{background:var(--blue);color:white;box-shadow:0 5px 16px #2463f64a}
+.menu-toggle{width:46px;height:46px;border:0;background:transparent;color:white;display:grid;place-items:center;margin-left:8px}
+.hamburger{width:22px;display:grid;gap:6px}
+.hamburger i{height:2px;width:100%;display:block;background:currentColor;transition:transform .2s}
+.hero{min-height:780px;height:min(900px,100svh);display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:#191a20}
+.hero-photo{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(13,14,20,.88) 0%,rgba(13,14,20,.55) 52%,rgba(13,14,20,.42) 100%),linear-gradient(0deg,rgba(12,13,18,.45),rgba(12,13,18,.1)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=85');background-size:cover;background-position:center}
+.hero-photo:after{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0px,transparent 2px,rgba(255,255,255,.2) 3px),repeating-linear-gradient(90deg,transparent 0px,transparent 2px,rgba(255,255,255,.16) 3px);mix-blend-mode:screen}
+.hero-content{position:relative;z-index:2;padding-top:86px;max-width:760px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:650;margin:0 0 25px;opacity:.82}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:.91;letter-spacing:-.075em;font-weight:450;text-transform:uppercase;max-width:800px;margin:0 0 30px}
+.pronunciation{font-size:15px;opacity:.9;margin:0 0 24px}
+.hero-copy{font-size:clamp(16px,1.7vw,20px);line-height:1.6;max-width:510px;color:rgba(255,255,255,.85);margin:0 0 42px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-buttons .btn{min-width:180px;min-height:64px;border-radius:14px;font-size:17px}
+.hero-buttons .btn-yellow{min-width:220px}
+.scroll-cue{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;display:flex;gap:10px;align-items:center}
+.scroll-cue:before{content:"";height:1px;width:28px;background:currentColor}
+.section{padding:110px 0}
+.section-yellow{background:var(--yellow)}
+.section-dark{background:#15161d;color:#fff}
+.section-white{background:#fff}
+.section-head{max-width:800px;margin-bottom:58px}
+.kicker{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;margin:0 0 22px;opacity:.72}
+h2{font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.065em;font-weight:480;margin:0 0 26px}
+.lead{font-size:clamp(17px,1.9vw,22px);line-height:1.55;max-width:760px;margin:0;color:rgba(21,22,29,.76)}
+.section-dark .lead{color:rgba(255,255,255,.7)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step-card{min-width:0}
+.step-title{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.step-number{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:var(--blue);color:#fff;border-radius:50%;font-weight:800;font-size:19px}
+.step-title h3{font-size:clamp(20px,2.1vw,28px);font-weight:520;letter-spacing:-.05em;margin:0}
+.step-card p{font-size:16px;line-height:1.65;color:rgba(21,22,29,.76);margin:0 0 20px}
+.step-card em{display:block;font-size:14px;line-height:1.65;color:rgba(21,22,29,.62)}
+.visual-card{margin-top:34px;border-radius:24px;overflow:hidden;position:relative;min-height:350px;background:#e9e4dc;box-shadow:0 16px 45px #6d4f1820}
+.visual-card img{width:100%;height:350px;object-fit:cover}
+.live-pill{position:absolute;top:14px;left:14px;border-radius:50px;padding:8px 12px;background:#292a30;color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.live-pill:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5b63;margin-right:7px}
+.float-ui{position:absolute;bottom:18px;left:18px;right:18px;padding:18px;background:#fff;border-radius:15px;box-shadow:0 12px 35px #0002;color:#15161d}
+.float-ui small{color:#777;font-size:11px}
+.float-ui strong{display:block;font-size:24px;margin:5px 0 10px}
+.ui-line{height:8px;border-radius:8px;background:#e9e9ed;margin:9px 0;width:78%}
+.ui-line.short{width:48%}
+.ui-action{background:var(--blue);height:34px;border-radius:9px;margin-top:13px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split.reverse .split-copy{order:2}
+.split.reverse .split-visual{order:1}
+.split-copy h2{max-width:620px}
+.split-copy p{font-size:17px;line-height:1.7;color:var(--muted);max-width:560px}
+.section-dark .split-copy p{color:rgba(255,255,255,.68)}
+.split-visual{min-height:440px;position:relative;border-radius:25px;overflow:hidden;background:#e8e5df}
+.split-visual img{width:100%;height:440px;object-fit:cover}
+.ui-overlay{position:absolute;left:7%;right:7%;bottom:7%;background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 40px #0002}
+.ui-overlay .ui-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#777}
+.amount{font-size:35px;font-weight:600;letter-spacing:-.06em;margin:16px 0}
+.badge{font-size:10px;background:#e8f8ed;color:#1d8e4d;border-radius:20px;padding:6px 9px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:55px}
+.feature-card{border:1px solid var(--line);padding:28px;border-radius:20px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.section-dark .feature-card{border-color:#ffffff28}
+.feature-icon{height:44px;width:44px;border-radius:13px;background:var(--yellow);color:#15161d;display:grid;place-items:center;font-size:21px;font-weight:700}
+.feature-card h3{font-size:23px;letter-spacing:-.05em;font-weight:520;margin:26px 0 10px}
+.feature-card p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.section-dark .feature-card p{color:#b6b6be}
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.method-card{min-height:210px;border-radius:18px;padding:22px;background:#24252c;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.method-card:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 15%,rgba(0,0,0,.6));pointer-events:none}
+.method-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.method-card span,.method-card h3{position:relative;z-index:1}
+.method-card span{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#ddd}
+.method-card h3{font-size:23px;line-height:1.05;letter-spacing:-.05em;color:#fff;font-weight:500;margin:0}
+.sector-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sector{border-radius:18px;overflow:hidden;min-height:260px;position:relative;background:#222}
+.sector img{width:100%;height:260px;object-fit:cover;opacity:.7}
+.sector:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121319 0%,transparent 75%)}
+.sector h3{position:absolute;z-index:1;bottom:20px;left:20px;color:white;font-size:24px;font-weight:500;margin:0}
+.quote-band{padding:70px 0;background:var(--yellow)}
+.quote-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.quote-inner h2{max-width:760px;margin:0;font-size:clamp(34px,4.6vw,60px)}
+.quote-inner .btn{flex-shrink:0;background:var(--ink);color:#fff}
+.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}
+.faq-list details{border-top:1px solid var(--line);padding:23px 0}
+.faq-list details:last-child{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;display:flex;justify-content:space-between;gap:18px;cursor:pointer;font-size:20px;font-weight:500}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary:after{content:"+";font-size:25px;font-weight:300}
+.faq-list details[open] summary:after{content:"−"}
+.faq-list p{font-size:15px;line-height:1.7;color:var(--muted);max-width:620px}
+.footer{background:#15161d;color:#fff;padding:72px 0 28px}
+.footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:45px;padding-bottom:65px}
+.footer-brand p{max-width:260px;color:#aaaab3;line-height:1.6;font-size:14px}
+.footer-col h4{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#8d8d98;margin:5px 0 22px}
+.footer-col a{display:block;font-size:14px;color:#e3e3e8;margin:15px 0}
+.footer-bottom{border-top:1px solid #ffffff24;padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#9999a4;font-size:12px}
+.menu-overlay{position:fixed;z-index:50;inset:0;background:#fff;color:#15161d;overflow-y:auto;display:none}
+.menu-overlay.open{display:block}
+.menu-top{height:70px;background:#15161d;color:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:3;background-image:linear-gradient(90deg,#15161de8,#15161d99),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70');background-position:center 40%;background-size:cover}
+.menu-top .brand{font-size:28px}
+.menu-close{position:absolute;right:20px;top:17px;width:36px;height:36px;border:0;background:transparent;color:white;font-size:28px;font-weight:250;line-height:1}
+.menu-content{padding:27px 36px 24px;max-width:680px;margin:0 auto}
+.menu-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#696970;margin:0 0 24px;font-weight:650}
+.menu-item{display:block;margin:0 0 32px}
+.menu-item .item-title{font-size:16px;line-height:1.35;display:block;letter-spacing:-.025em}
+.menu-item .item-sub{display:block;color:#707077;font-size:13px;line-height:1.5;margin-top:6px;letter-spacing:-.01em}
+.menu-single{font-size:18px;display:block;margin:0 0 52px;letter-spacing:-.025em}
+.menu-single.compact{margin-bottom:32px}
+.menu-rule{border:0;border-top:1px solid #e5e5e9;margin:40px -14px 25px}
+.menu-actions{display:grid;gap:12px;padding:0 0 12px}
+.menu-actions .btn{height:46px;min-height:46px;border-radius:10px;font-size:14px;font-weight:500}
+.menu-actions .btn-outline-menu{background:#fff;border:1px solid #315dba;color:#15161d;box-shadow:none}
+@media(max-width:850px){
+ .wrap{width:calc(100% - 44px)}
+ .navbar{height:70px}
+ .nav-links,.nav-actions .desktop-cta{display:none}
+ .brand{font-size:27px}
+ .hero{min-height:690px;height:92svh;max-height:900px}
+ .hero-content{padding-top:78px}
+ .hero h1{font-size:clamp(48px,10.5vw,76px);max-width:570px}
+ .hero-buttons .btn{min-width:calc(50% - 7px);flex:1}
+ .hero-buttons .btn-yellow{min-width:calc(50% - 7px)}
+ .section{padding:78px 0}
+ .section-head{margin-bottom:42px}
+ .steps{grid-template-columns:1fr;gap:54px}
+ .step-title h3{font-size:28px}
+ .visual-card{max-width:420px;margin:28px auto 0}
+ .split{grid-template-columns:1fr;gap:34px}
+ .split.reverse .split-copy,.split.reverse .split-visual{order:initial}
+ .split-visual,.split-visual img{min-height:330px;height:330px}
+ .feature-grid{grid-template-columns:1fr 1fr}
+ .method-grid{grid-template-columns:1fr 1fr}
+ .sector-strip{grid-template-columns:1fr 1fr}
+ .quote-inner{align-items:flex-start;flex-direction:column}
+ .faq-grid{grid-template-columns:1fr;gap:25px}
+ .footer-top{grid-template-columns:1fr 1fr;gap:35px 24px}
+ .footer-brand{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 36px)}
+ .hero{min-height:690px;height:100svh}
+ .hero-photo{background-position:58% center}
+ .hero-content{padding-top:62px}
+ .hero h1{font-size:clamp(45px,11.5vw,62px);line-height:.94;margin-bottom:28px}
+ .hero-copy{font-size:16px;margin-bottom:34px}
+ .hero-buttons{gap:12px}
+ .hero-buttons .btn{min-height:58px;padding:0 12px;font-size:15px;border-radius:13px}
+ .hero-buttons .btn-yellow{min-width:0}
+ .section{padding:70px 0}
+ h2{font-size:42px}
+ .step-title{align-items:flex-start}
+ .step-number{flex-basis:34px;width:34px;height:34px;font-size:17px}
+ .step-title h3{font-size:25px}
+ .step-card p{font-size:15px}
+ .visual-card,.visual-card img{min-height:300px;height:300px}
+ .feature-grid{grid-template-columns:1fr}
+ .feature-card{min-height:180px;padding:24px}
+ .method-card{min-height:175px;padding:16px}
+ .method-card h3{font-size:20px}
+ .sector img,.sector{min-height:190px;height:190px}
+ .sector h3{font-size:20px;left:14px;bottom:14px}
+ .footer-top{grid-template-columns:1fr 1fr}
+ .footer-col a{font-size:13px}
+ .footer-bottom{flex-direction:column}
+ .menu-content{padding:27px 36px 22px}
+ .menu-item{margin-bottom:32px}
+ .menu-single{margin-bottom:52px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap navbar">
+    <a class="brand" href="#home" aria-label="Hamuya Bank home">hamu<span>y</span>a</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#solutions">Solutions</a><a href="#merchants">Merchants</a><a href="#payers">Payers</a><a href="#compare">Compare</a><a href="#company">Company</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline desktop-cta" href="#login">Log in</a>
+      <a class="btn btn-yellow desktop-cta" href="#get-started">Get Started</a>
+      <button class="menu-toggle" id="menuOpen" aria-label="Open menu" aria-expanded="false"><span class="hamburger"><i></i><i></i><i></i></span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-photo"></div>
+ <div class="wrap hero-content">
+  <p class="eyebrow">Payments made simpler</p>
+  <h1>HAMUYAFY*<br>YOUR PAYMENT<br>NOW!</h1>
+  <p class="pronunciation">* [ hamuya-fy ]</p>
+  <p class="hero-copy"><em>verb</em> (hamuyafies, hamuyafying)<br><br>Make payments without the hassle. <em>“My payments are finally hamuyafied!”</em></p>
+  <div class="hero-buttons"><a class="btn btn-outline" href="#login">Log in</a><a class="btn btn-yellow" href="#get-started">Get Started</a></div>
+ </div>
+ <div class="scroll-cue">Scroll to explore</div>
+</section>
+
+<section class="section section-yellow" id="solutions">
+ <div class="wrap">
+  <div class="steps">
+   <article class="step-card">
+    <div class="step-title"><span class="step-number">1</span><h3>Pay the way they want to</h3></div>
+    <p>Your customer reaches your checkout and sees the methods you have enabled for their country — a bank transfer, a card, a wallet, or whatever people actually use where they live.</p>
+    <em>Methods are enabled per merchant and per country. Nobody is offered something that does not work where they are.</em>
+    <div class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80" alt="Customer using a digital payment service"><span class="live-pill">Live&nbsp; 16</span><div class="float-ui"><small>Choose a payment method</small><strong>How would you like to pay?</strong><div class="ui-line"></div><div class="ui-line short"></div><div class="ui-action"></div></div></div>
+   </article>
+   <article class="step-card">
+    <div class="step-title"><span class="step-number">2</span><h3>One checkout. Every method.</h3></div>
+    <p>Cards, bank transfers, wallets and local payment methods work together in one clear checkout experience designed to feel familiar.</p>
+    <em>One integration brings the options together, while the customer experience stays simple.</em>
+    <div class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80" alt="Customer making a payment"><span class="live-pill">Secure checkout</span><div class="float-ui"><small>Order total</small><strong>$124.00</strong><div class="ui-line"></div><div class="ui-line short"></div><div class="ui-action"></div></div></div>
+   </article>
+   <article class="step-card">
+    <div class="step-title"><span class="step-number">3</span><h3>Know when it's done</h3></div>
+    <p>Get clear payment status and a smoother path from checkout to confirmation, so customers and teams know what happens next.</p>
+    <em>Less uncertainty for your customer. Better visibility for your business.</em>
+    <div class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80" alt="Team working together"><span class="live-pill">Payment complete</span><div class="float-ui"><small>Payment status</small><strong>Payment successful ✓</strong><div class="ui-line"></div><div class="ui-line short"></div><div class="ui-action"></div></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-white" id="merchants">
+ <div class="wrap split">
+  <div class="split-copy"><p class="kicker">For every kind of business</p><h2>Payments should fit your business. Not the other way around.</h2><p>Give customers a checkout that feels local and familiar. Hamuya brings payment options together so you can focus on serving customers, growing sales and building what comes next.</p><a class="btn btn-blue" href="#get-started">Explore merchant tools&nbsp; ↗</a></div>
+  <div class="split-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=85" alt="Small business owner managing a sale"><div class="ui-overlay"><div class="ui-top"><span>Hamuya dashboard</span><span class="badge">● Active</span></div><div class="amount">₦2,480,500</div><small>Payments received this month</small><div class="ui-line"></div><div class="ui-line short"></div></div></div>
+ </div>
+</section>
+
+<section class="section section-dark" id="payers">
+ <div class="wrap">
+  <div class="section-head"><p class="kicker">A better way to pay</p><h2>Simple for the payer.<br>Powerful for the merchant.</h2><p class="lead">Make checkout feel natural with payment experiences built around how people already pay.</p></div>
+  <div class="feature-grid">
+   <article class="feature-card"><span class="feature-icon">↗</span><div><h3>One API</h3><p>Connect once and offer multiple payment experiences through one integration.</p></div></article>
+   <article class="feature-card"><span class="feature-icon">◎</span><div><h3>Local methods</h3><p>Give customers familiar options for their country and preferred way to pay.</p></div></article>
+   <article class="feature-card"><span class="feature-icon">✓</span><div><h3>Clear status</h3><p>Keep payment states visible from checkout through confirmation.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-white" id="accounts">
+ <div class="wrap split reverse">
+  <div class="split-copy"><p class="kicker">Accounts &amp; IBANs</p><h2>Your money, across borders.</h2><p>Keep balances organised, receive payments and manage movement between currencies with a clearer view of your money and your business.</p><p>Designed for teams that need a more connected view of incoming payments, settlements and payouts.</p><a class="btn btn-blue" href="#get-started">Discover accounts&nbsp; ↗</a></div>
+  <div class="split-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=85" alt="Financial planning and account management"><div class="ui-overlay"><div class="ui-top"><span>Available balance</span><span class="badge">Verified</span></div><div class="amount">€ 18,420.80</div><div class="ui-line"></div><div class="ui-line short"></div></div></div>
+ </div>
+</section>
+
+<section class="section section-yellow" id="compare">
+ <div class="wrap">
+  <div class="section-head"><p class="kicker">Everything connected</p><h2>Less payment friction.<br>More room to grow.</h2><p class="lead">From checkout to accounts and payouts, keep the moving pieces connected in one clear experience.</p></div>
+  <div class="feature-grid">
+   <article class="feature-card"><span class="feature-icon">↔</span><div><h3>Payouts &amp; FX</h3><p>Manage refunds, batch payouts and currency exchange with a simpler workflow.</p></div></article>
+   <article class="feature-card"><span class="feature-icon">▤</span><div><h3>Checkout &amp; QR</h3><p>Hosted checkout pages and scan-to-pay experiences for different customer journeys.</p></div></article>
+   <article class="feature-card"><span class="feature-icon">⌁</span><div><h3>Payment visibility</h3><p>Understand what has been paid, what is pending and what needs attention.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-dark" id="methods">
+ <div class="wrap">
+  <div class="section-head"><p class="kicker">Payment methods</p><h2>People pay differently.<br>Your checkout should know that.</h2><p class="lead">Bring popular global and local payment options into one consistent experience.</p></div>
+  <div class="method-grid">
+   <article class="method-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt=""><span>01 / Bank</span><h3>Instant bank transfer</h3></article>
+   <article class="method-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80" alt=""><span>02 / Cards</span><h3>Cards &amp; wallets</h3></article>
+   <article class="method-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=700&q=80" alt=""><span>03 / Local</span><h3>Local methods</h3></article>
+   <article class="method-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=700&q=80" alt=""><span>04 / Online</span><h3>Checkout &amp; QR</h3></article>
+  </div>
+ </div>
+</section>
+
+<section class="section section-white" id="sectors">
+ <div class="wrap">
+  <div class="section-head"><p class="kicker">By sector</p><h2>Built for the way your industry works.</h2><p class="lead">Whether you're selling online, booking experiences or building a digital service, payments should work with your customer journey.</p></div>
+  <div class="sector-strip">
+   <article class="sector"><img loading="lazy" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="Healthcare"><h3>Health</h3></article>
+   <article class="sector"><img loading="lazy" src="https://images.unsplash.com/photo-1488648588627-7a9b7a2e4d1a?auto=format&fit=crop&w=700&q=80" alt="Travel"><h3>Travel</h3></article>
+   <article class="sector"><img loading="lazy" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-commerce"><h3>E-commerce</h3></article>
+   <article class="sector"><img loading="lazy" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80" alt="Gaming"><h3>Gaming</h3></article>
+  </div>
+ </div>
+</section>
+
+<section class="quote-band" id="get-started"><div class="wrap quote-inner"><h2>Ready to make payments feel effortless?</h2><a class="btn" href="mailto:hello@hamuya.bank">Get Started&nbsp; ↗</a></div></section>
+
+<section class="section section-white" id="company">
+ <div class="wrap faq-grid">
+  <div><p class="kicker">Questions, answered</p><h2>Good to know.</h2><p class="lead">A few things teams often want to know before getting started.</p></div>
+  <div class="faq-list">
+   <details><summary>What is Hamuya Bank?</summary><p>Hamuya is a payment experience concept designed to bring checkout, payment methods and money movement into a clearer experience for businesses and their customers.</p></details>
+   <details><summary>Can I offer different payment methods?</summary><p>The page is a frontend concept. In a production build, available methods would depend on your payment provider, business eligibility and customer location.</p></details>
+   <details><summary>How do I get started?</summary><p>Use the Get Started button to contact the Hamuya team and discuss the right setup for your business.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-top">
+   <div class="footer-brand"><a class="brand" href="#home">hamu<span>y</span>a</a><p>Payments without the hassle. A clearer way to connect businesses, customers and money.</p></div>
+   <div class="footer-col"><h4>Solutions</h4><a href="#solutions">Instant bank transfer</a><a href="#methods">Cards &amp; wallets</a><a href="#methods">Local methods</a><a href="#accounts">Accounts &amp; IBANs</a><a href="#compare">Payouts &amp; FX</a></div>
+   <div class="footer-col"><h4>For you</h4><a href="#merchants">Merchants</a><a href="#payers">Payers</a><a href="#sectors">By sector</a><a href="#compare">Compare</a></div>
+   <div class="footer-col"><h4>Company</h4><a href="#company">About Hamuya</a><a href="#company">FAQ</a><a href="mailto:hello@hamuya.bank">Contact</a><a href="#company">Privacy</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Hamuya Bank. All rights reserved.</span><span>Built for better payment experiences.</span></div>
+ </div>
+</footer>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+ <div class="menu-top"><a class="brand" href="#home">hamu<span>y</span>a</a><button class="menu-close" id="menuClose" aria-label="Close menu">×</button></div>
+ <nav class="menu-content" aria-label="Expanded navigation">
+  <p class="menu-label">Solutions</p>
+  <a class="menu-item" href="#methods"><span class="item-title">Instant bank transfer</span><span class="item-sub">Paid from the payer's own bank</span></a>
+  <a class="menu-item" href="#methods"><span class="item-title">Cards &amp; wallets</span><span class="item-sub">Credit, debit, Apple Pay, Google Pay</span></a>
+  <a class="menu-item" href="#methods"><span class="item-title">Local methods</span><span class="item-sub">Pix, Boleto, Pago Efectivo</span></a>
+  <a class="menu-item" href="#methods"><span class="item-title">Checkout &amp; QR</span><span class="item-sub">One API, hosted pages, scan to pay</span></a>
+  <a class="menu-item" href="#accounts"><span class="item-title">Accounts &amp; IBANs</span><span class="item-sub">Multi-currency balances, SEPA/SWIFT/local</span></a>
+  <a class="menu-item" href="#compare"><span class="item-title">Payouts &amp; FX</span><span class="item-sub">Refunds, batch payouts, currency exchange</span></a>
+  <a class="menu-item" href="#sectors"><span class="item-title">By sector</span><span class="item-sub">Health, travel, e-commerce, gaming</span></a>
+  <a class="menu-single" href="#merchants">Merchants</a>
+  <a class="menu-single" href="#payers">Payers</a>
+  <a class="menu-single compact" href="#compare">Compare</a>
+  <p class="menu-label">Company</p>
+  <a class="menu-item" href="#company"><span class="item-title">About Hamuya</span><span class="item-sub">Who builds and runs it</span></a>
+  <a class="menu-item" href="#company"><span class="item-title">FAQ</span><span class="item-sub">The questions both sides ask</span></a>
+  <a class="menu-item" href="mailto:hello@hamuya.bank"><span class="item-title">Contact</span><span class="item-sub">Sales, merchant and payer support</span></a>
+  <hr class="menu-rule">
+  <div class="menu-actions"><a class="btn btn-blue" href="#get-started">Get Started</a><a class="btn btn-outline-menu" href="#login" id="menuLogin">Log in</a></div>
+ </nav>
+</div>
+<script>
+const overlay=document.getElementById('menuOverlay');
+const openBtn=document.getElementById('menuOpen');
+const closeBtn=document.getElementById('menuClose');
+function openMenu(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('menu-open');openBtn.setAttribute('aria-expanded','true');closeBtn.focus();}
+function closeMenu(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open');openBtn.setAttribute('aria-expanded','false');}
+openBtn.addEventListener('click',openMenu);
+closeBtn.addEventListener('click',closeMenu);
+overlay.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
